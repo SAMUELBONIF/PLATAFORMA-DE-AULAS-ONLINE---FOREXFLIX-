@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="logo.png">
+    <title>Calendário Económico | Academia Adumi</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/dist/css/all.min.css">
+    <style>
+        /* Estilos baseados no design que já tens no Jornal */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f3f3; /* Fundo padrão das tuas capturas */
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-header {
+            background: white;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo { font-weight: bold; font-size: 1.2rem; color: #1a1a1a; }
+        .purple { color: #7d2ae8; }
+
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            background: #7d2ae8; /* Roxo padrão do teu sistema */
+            padding: 8px 18px;
+            border-radius: 8px;
+            margin-left: 10px;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .nav-links a.active { background: #1a1a1a; }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .card-noticias {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .card-header {
+            background: #1a1a1a; /* Cabeçalho escuro como na tua print */
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .card-header h1 { margin: 0; font-size: 1.6rem; }
+        .card-header p { margin: 8px 0 0; opacity: 0.7; font-size: 0.9rem; }
+
+        .iframe-container {
+            width: 100%;
+            height: 750px;
+            background: white;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+  <header>
+        <div class="logo">ACADEMIA ADUMI<span> - Calculadora</span></div>
+        <nav>
+            <button id="btn-admin" onclick="window.location.href='adm.html'">ADM</button>
+            <button id="btn-admin" onclick="window.location.href='index.html'">Home</button>
+             <button id="btn-admin" onclick="window.location.href='jornal.html'">Diário</button>
+            <button id="btn-admin" onclick="window.location.href='noticias.html'">Noticias</button>
+             <button id="btn-admin" onclick="window.location.href='blog.html'">Blog</button>
+              <button id="btn-admin" onclick="window.location.href='calculadora.html'">Calculadora</button>
+            <button id="btn-admin-blog" class="hidden btn-primary" onclick="toggleModalPost()">Novo Post</button>
+            <button id="theme-toggle" onclick="toggleTheme()" class="btn-secondary">
+        <span id="theme-icon">🌙</span>
+    </button>
+            <a href="perfil.html" id="profile-link">
+                <img id="header-avatar" src="https://via.placeholder.com/35" class="avatar-header">
+            </a>
+            <div class="notification-container">
+    <button id="btn-notificacao" onclick="toggleModalNotificacoes()">
+        🔔 <span id="notificacao-badge" class="hidden">0</span>
+    </button>
+    
+    <div id="modal-notificacoes" class="hidden">
+        <h4>Notificações</h4>
+        <button onclick="limparNotificacoes()" style="background: none; border: none; color: var(--primary); cursor: pointer; font-size: 0.7rem;">Limpar tudo</button>
+        <div id="lista-notificacoes">
+            <p style="padding: 10px; font-size: 0.8rem;">Nenhuma novidade por agora.</p>
+        </div>
+    </div>
+</div>
+        </nav>
+    </header>
+    <div class="container">
+        <div class="card-noticias">
+            <div class="card-header">
+                <h1><i class="fas fa-bullhorn" style="color: #ffd700;"></i> Impacto Económico</h1>
+                <p>Notícias de Alta Volatilidade (3 Touros) • Tempo Real</p>
+            </div>
+            
+            <div class="iframe-container">
+                <iframe src="https://sslecal2.investing.com?eco_importance=3&columns=exc_flags,exc_currency,exc_importance,exc_actual,exc_forecast,exc_previous&category=_main&importance=3&features=datepicker,timezone&countries=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,21,25,32,35,36,37,72&calType=day&timeZone=12&lang=12" 
+                        allowtransparency="true">
+                </iframe>
+            </div>
+        </div>
+    </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+<script>
+    // Executa assim que a página carrega
+    window.onload = async () => {
+    // 1. Bloqueio de Segurança (Deve ser o primeiro e esperado)
+    await checkUser(); 
+
+    // 2. Carregamento de dados (Só executa se o checkUser permitir a permanência na página)
+    renderHistorico();
+    carregarDadosPerfil();
+    verificarConclusaoCurso();
+    carregarNotificacoes();
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="logo.png">
+    <title>Diario de Trades | Elite Traders</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+   :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --primary:#6319B4;
+    --text: #f8fafc;
+    --accent: #334155;
+    --header-bg: rgba(15, 23, 42, 0.9);
+}
+
+        body { 
+            background-color: var(--bg-system); 
+            color: var(--text-main); 
+            font-family: 'Inter', -apple-system, sans-serif; 
+            margin: 0;
+        }
+
+        .jornal-wrapper { max-width: 1100px; margin: 40px auto; padding: 20px; }
+
+        /* HEADER */
+        .header-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .main-title h1 { font-size: 1.6rem; color: #1a1a1a; margin: 0; }
+
+        /* CARDS DE PERFORMANCE */
+        .stats-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); 
+            gap: 20px; 
+            margin-bottom: 30px; 
+        }
+
+        .stat-card {
+            background: var(--card-white);
+            border: 1px solid var(--border-light);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .stat-card p { color: #636e72; font-size: 0.85rem; margin-bottom: 8px; font-weight: 600; }
+        .stat-val { font-size: 2rem; font-weight: 800; color: #2d3436; }
+
+        /* FORMULÁRIO */
+        .form-panel {
+            background: var(--card-white);
+            border: 1px solid var(--border-light);
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 15px rgba(0,0,0,0.03);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .input-group label { display: block; font-size: 0.75rem; font-weight: 700; color: #636e72; margin-bottom: 5px; text-transform: uppercase; }
+
+        input, select {
+            background: #fff;
+            border: 1px solid #dcdde1;
+            padding: 10px;
+            border-radius: 8px;
+            color: #2f3640;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        input:focus { border-color: var(--accent); outline: none; }
+
+        .btn-submit {
+            background: #1a1a1a;
+            color: white;
+            font-weight: 700;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            width: 100%;
+            transition: 0.2s;
+        }
+
+        .btn-submit:hover { background: var(--accent); }
+
+        /* LISTA DE TRADES */
+        .trades-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .trade-card {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid var(--border-light);
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .trade-images { display: grid; grid-template-columns: 1fr 1fr; height: 160px; background: #eee; }
+        .trade-images img { width: 100%; height: 100%; object-fit: cover; }
+
+        .info-content { padding: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .info-content h4 { margin: 0; font-size: 1rem; color: #2d3436; }
+        
+        .badge {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .take-badge { background: #e3f9ef; color: #00a86b; }
+        .loss-badge { background: #ffeef0; color: #ff4757; }
+
+        .btn-filter {
+            background: #f0eeee;
+            border: 1px solid var(--border-light);
+            padding: 6px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .btn-filter.active { background: #6319B4;; color: white; border-color: #1a1a1a; }
+    </style>
+</head>
+<body>
+
+
+  <header>
+    <div class="logo">ACADEMIA ADUMI<span> - FOREX TRADERS</span></div>
+<nav style="display: flex; align-items: center; gap: 15px;">
+    
+   
+    <button id="btn-admin" onclick="window.location.href='adm.html'">ADM</button>
+     <button id="btn-admin" onclick="window.location.href='index.html'">Home</button>
+    <button id="btn-admin" onclick="window.location.href='jornal.html'">Diário</button>
+    <button id="btn-admin" onclick="window.location.href='noticias.html'">Noticias</button>
+    <button id="btn-admin"  onclick="window.location.href='blog.html'">Blog</button>
+    <button id="btn-admin"  onclick="window.location.href='calculadora.html'">Calculadora</button>
+    
+    <button id="theme-toggle" onclick="toggleTheme()" class="btn-secondary">
+        <span id="theme-icon">🌙</span>
+    </button>
+    
+    
+    <a href="perfil.html" id="profile-link" style="display: flex; align-items: center; text-decoration: none;">
+        <img id="header-avatar" src="https://via.placeholder.com/35" style="width:35px; height:35px; border-radius:50%; object-fit:cover; border: 2px solid var(--primary); display: block;">
+    </a>
+
+
+    <div class="notification-container">
+    <button id="btn-notificacao" onclick="toggleModalNotificacoes()">
+        🔔 <span id="notificacao-badge" class="hidden">0</span>
+    </button>
+    
+    
+    <div id="modal-notificacoes" class="hidden">
+        <h4>Notificações</h4>
+        <button onclick="limparNotificacoes()" style="background: none; border: none; color: var(--primary); cursor: pointer; font-size: 0.7rem;">Limpar tudo</button>
+        <div id="lista-notificacoes">
+            <p style="padding: 10px; font-size: 0.8rem;">Nenhuma novidade por agora.</p>
+        </div>
+    </div>
+</div>
+</nav>
+
+
+  
+</header>
+
+    <div class="jornal-wrapper">
+        <header class="header-stats">
+            <div class="main-title">
+                <h1>Diário de Operações</h1>
+            </div>
+            <div class="filter-group">
+                <button class="btn-filter active" onclick="carregarTrades('total')">Tudo</button>
+                <button class="btn-filter" onclick="carregarTrades('semana')">Semana</button>
+                <button class="btn-filter" onclick="carregarTrades('mes')">Mês</button>
+            </div>
+        </header>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <p>ASSERTIVIDADE</p>
+                <span id="winrate-percent" class="stat-val" style="color: var(--accent);">0%</span>
+            </div>
+            <div class="stat-card">
+                <p>TOTAL TRADES</p>
+                <span id="total-trades" class="stat-val">0</span>
+            </div>
+            <div class="stat-card">
+                <p>RESULTADO (T/L)</p>
+                <span id="ratio-trades" class="stat-val" style="font-size: 1.2rem; color: #636e72;">0 / 0</span>
+            </div>
+        </section>
+
+        <section class="form-panel">
+            <div class="form-grid">
+                <div class="input-group">
+                    <label>Ativo</label>
+                    <input type="text" id="trade-ativo" placeholder="Ex: BTCUSD">
+                </div>
+                <div class="input-group">
+                    <label>Data</label>
+                    <input type="datetime-local" id="trade-data">
+                </div>
+                <div class="input-group">
+                    <label>Resultado</label>
+                    <select id="trade-resultado">
+                        <option value="Take">✅ TAKE</option>
+                        <option value="Loss">❌ LOSS</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Descrição</label>
+                    <input type="text" id="trade-descricao" placeholder="Descreva os detalhes da trades ">
+                </div>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;">
+                <div class="input-group">
+                    <label>Análise (Antes)</label>
+                    <input type="file" id="file-antes" accept="image/*">    
+                </div>
+                <div class="input-group">
+                    <label>Resultado (Depois)</label>
+                    <input type="file" id="file-depois" accept="image/*">
+                </div>
+            </div>
+            <button class="btn-submit" onclick="salvarTrade()">Registar Operação</button>
+        </section>
+
+        <div id="lista-trades" class="trades-container">
+            </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

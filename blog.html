@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="logo.png">
+    <title>Blog - Academia Adumi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">ACADEMIA ADUMI<span> - BLOG</span></div>
+        <nav>
+            <button id="btn-admin" onclick="window.location.href='adm.html'">ADM</button>
+             <button id="btn-admin" onclick="window.location.href='index.html'">Home</button>
+             <button id="btn-admin" onclick="window.location.href='jornal.html'">Diário</button>
+            <button id="btn-admin" onclick="window.location.href='noticias.html'">Noticias</button>
+             <button id="btn-admin" onclick="window.location.href='blog.html'">Blog</button>
+              <button id="btn-admin" onclick="window.location.href='calculadora.html'">Calculadora</button>
+            <button id="btn-admin-blog" class="hidden btn-primary" onclick="toggleModalPost()">Novo Post</button>
+            <button id="theme-toggle" onclick="toggleTheme()" class="btn-secondary">
+        <span id="theme-icon">🌙</span>
+    </button>
+            <a href="perfil.html" id="profile-link">
+                <img id="header-avatar" src="https://via.placeholder.com/35" class="avatar-header">
+            </a>
+            <div class="notification-container">
+    <button id="btn-notificacao" onclick="toggleModalNotificacoes()">
+        🔔 <span id="notificacao-badge" class="hidden">0</span>
+    </button>
+    
+    <div id="modal-notificacoes" class="hidden">
+        <h4>Notificações</h4>
+        <button onclick="limparNotificacoes()" style="background: none; border: none; color: var(--primary); cursor: pointer; font-size: 0.7rem;">Limpar tudo</button>
+        <div id="lista-notificacoes">
+            <p style="padding: 10px; font-size: 0.8rem;">Nenhuma novidade por agora.</p>
+        </div>
+    </div>
+</div>
+        </nav>
+    </header>
+
+    <main id="app">
+        <button id="btn-voltar-blog"  onclick="voltarParaGeralBlog()" style="margin-bottom: 20px;">
+            ⬅ Voltar para a Galeria
+        </button>
+
+        <section id="modal-post" class="hidden card-modulo" style="margin-bottom: 30px;">
+            <h3>📝 Novo Conteúdo Diário</h3>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <input type="text" id="post-titulo" placeholder="Título do Post">
+                <select id="post-categoria" style="padding: 10px; border-radius: 5px; background: #1a1a1a; color: white; border: 1px solid var(--primary);">
+    <option value="Geral">📂 Geral</option>
+    <option value="Forex">📈 Forex</option>
+    <option value="Mindset">🧠 Mindset</option>
+    <option value="Notícias">📰 Notícias</option>
+
+</select>
+
+<div style="display: flex; flex-direction: column; gap: 5px;">
+    <label style="font-size: 0.8rem; opacity: 0.7;">Agendar para:</label>
+    <input type="datetime-local" id="post-data-agendada" style="padding: 10px; border-radius: 5px; background: #1a1a1a; color: white; border: 1px solid var(--primary);">
+</div>
+                <label for="post-capa" style="font-size: 0.8rem; opacity: 0.7;">Capa do Post:</label>
+                <input type="file" id="post-capa" accept="image/*">
+                <textarea id="post-conteudo" placeholder="Escreva aqui o seu conteúdo..." rows="8"></textarea>
+                <button onclick="publicarPost()" class="btn-primary">Publicar no Blog</button>
+            </div>
+        </section>
+
+<div class="blog-filters" style="margin-bottom: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+    <button onclick="filtrarPosts('Todos')" class="btn-filter active">Todos</button>
+    <button onclick="filtrarPosts('Forex')" class="btn-filter">Forex</button>
+    <button onclick="filtrarPosts('Mindset')" class="btn-filter">Mindset</button>
+    <button onclick="filtrarPosts('Notícias')" class="btn-filter">Notícias</button>
+</div>
+
+
+
+        <div id="blog-grid" class="grid-container">
+            </div>
+
+     
+
+
+
+        <div id="blog-post-detalhe" class="hidden">
+            </div>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+    <script>
+        window.onload = () => {
+            checkUser(); 
+            carregarNotificacoes(); // Adicionado para garantir que o avatar carregue
+            carregarPosts();
+            verificarAdminBlog();
+            carregarNotificacoes();
+            
+        };
+
+        async function verificarAdminBlog() {
+            const { data: { user } } = await _supabase.auth.getUser();
+            if(user?.email === "samuelbonifacio528@gmail.com") {
+                document.getElementById('btn-admin-blog').classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+</html>

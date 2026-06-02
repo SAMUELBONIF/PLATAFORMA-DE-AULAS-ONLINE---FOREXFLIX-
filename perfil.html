@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="logo.png">
+    <title>Meu Perfil - Academia Adumi</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="profile-page">
+
+<header>
+    <div class="logo">ACADEMIA ADUMI<span> - FOREX TRADERS</span></div>
+<nav style="display: flex; align-items: center; gap: 15px;">
+    
+    
+    <button id="btn-admin" onclick="window.location.href='adm.html'">ADM</button>
+     <button id="btn-admin" onclick="window.location.href='index.html'">Home</button>
+    <button id="btn-admin" onclick="window.location.href='jornal.html'">Diário</button>
+    <button id="btn-admin" onclick="window.location.href='noticias.html'">Noticias</button>
+    <button id="btn-admin"  onclick="window.location.href='blog.html'">Blog</button>
+    <button id="btn-admin"  onclick="window.location.href='calculadora.html'">Calculadora</button>
+    
+    <button id="theme-toggle" onclick="toggleTheme()" class="btn-secondary">
+        <span id="theme-icon">🌙</span>
+    </button>
+    
+    
+    <a href="perfil.html" id="profile-link" style="display: flex; align-items: center; text-decoration: none;">
+        <img id="header-avatar" src="https://via.placeholder.com/35" style="width:35px; height:35px; border-radius:50%; object-fit:cover; border: 2px solid var(--primary); display: block;">
+    </a>
+
+
+    <div class="notification-container">
+    <button id="btn-notificacao" onclick="toggleModalNotificacoes()">
+        🔔 <span id="notificacao-badge" class="hidden">0</span>
+    </button>
+    
+    <div id="modal-notificacoes" class="hidden">
+        <h4>Notificações</h4>
+        <button onclick="limparNotificacoes()" style="background: none; border: none; color: var(--primary); cursor: pointer; font-size: 0.7rem;">Limpar tudo</button>
+        <div id="lista-notificacoes">
+            <p style="padding: 10px; font-size: 0.8rem;">Nenhuma novidade por agora.</p>
+        </div>
+    </div>
+</div>
+</nav>
+
+
+  
+</header>
+
+<main id="app">
+    <section class="profile-card">
+        <div class="profile-header-main">
+            <div class="avatar-wrapper">
+                <img id="profile-avatar-img" src="https://via.placeholder.com/120" alt="Avatar">
+                <label for="avatar-input" class="upload-badge">📷</label>
+                <input type="file" id="avatar-input" hidden accept="image/*" onchange="uploadAvatar()">
+            </div>
+            <h2 id="user-email-display">usuario@email.com</h2>
+        </div>
+
+        <hr>
+
+        <div class="history-container">
+            <h3>🎬 Continuar a Assistir</h3>
+            <div id="history-carousel" class="carousel">
+                <p class="empty-msg">Ainda não assistiu a nenhuma aula.</p>
+            </div>
+        </div>
+
+
+        <hr>
+
+     
+      <section id="certificacao-section" class="hidden" style="margin-top: 40px; text-align: center;">
+    <div class="card-modulo" style="border: 2px solid var(--primary); padding: 30px;">
+        <h3 style="color: var(--primary);">🎓 Parabéns! Concluiu o Curso</h3>
+        <p>O seu certificado de conclusão da Academia Adumi está disponível.</p>
+        <button onclick="gerarPDFCertificado()" class="btn-primary" style="margin-top:15px;">
+            Baixar Certificado (PDF)
+        </button>
+    </div>
+</section>
+        <div class="profile-actions-grid">
+            <button onclick="resetPassword()" id="btn-admin">Redefinir Senha</button>
+            <button onclick="logout()" id="btn-admin">Sair da Conta</button>
+        </div>
+    </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="script.js"></script>
+<script>
+    // Executa assim que a página carrega
+    window.onload = () => {
+        checkUser(); 
+        renderHistorico();
+        carregarDadosPerfil();
+        verificarConclusaoCurso();
+        carregarNotificacoes();
+    };
+</script>
+</body>
+</html>

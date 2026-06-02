@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="logo.png">
+    <title>ACADEMIA ADUMI - FOREX TRADERS</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+          <div class="logo">ACADEMIA ADUMI<span> - FOREX TRADERS</span></div>
+        
+        <div id="auth-box">
+            <h2 id="auth-title">Entrar na Comunidade</h2>
+            <div id="name-container" style="display: none; margin-bottom: 15px;">
+       
+      <input type="text" id="full-name" placeholder="Como quer ser chamado?">
+       </div>
+            <input type="email" id="email" placeholder="Seu e-mail">
+            <input type="password" id="password" placeholder="Sua senha">
+            <button id="auth-btn" onclick="handleAuth()">Entrar</button>
+            <p onclick="toggleAuthMode()" id="toggle-link">Não tem conta? Cadastre-se</p>
+        </div>
+    </div>
+
+    <script src="script-auth.js"></script>
+</body>
+</html>

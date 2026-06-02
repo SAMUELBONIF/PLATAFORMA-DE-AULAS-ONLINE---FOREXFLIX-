@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="logo.png">
+    <title>ACADEMIA ADUMI - FOREX TRADERS</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+    <div class="logo">ACADEMIA ADUMI<span> - FOREX TRADERS</span></div>
+<nav style="display: flex; align-items: center; gap: 15px;">
+    
+    
+    <button id="btn-admin" onclick="window.location.href='adm.html'">ADM</button>
+     <button id="btn-admin" onclick="window.location.href='index.html'">Home</button>
+    <button id="btn-admin" onclick="window.location.href='jornal.html'">Diário</button>
+    <button id="btn-admin" onclick="window.location.href='noticias.html'">Noticias</button>
+    <button id="btn-admin"  onclick="window.location.href='blog.html'">Blog</button>
+    <button id="btn-admin"  onclick="window.location.href='calculadora.html'">Calculadora</button>
+    
+    <button id="theme-toggle" onclick="toggleTheme()" class="btn-secondary">
+        <span id="theme-icon">🌙</span>
+    </button>
+    
+    
+    <a href="perfil.html" id="profile-link" style="display: flex; align-items: center; text-decoration: none;">
+        <img id="header-avatar" src="https://via.placeholder.com/35" style="width:35px; height:35px; border-radius:50%; object-fit:cover; border: 2px solid var(--primary); display: block;">
+    </a>
+
+    <div class="notification-container">
+    <button id="btn-notificacao" onclick="toggleModalNotificacoes()">
+        🔔 <span id="notificacao-badge" class="hidden">0</span>
+    </button>
+    
+    <div id="modal-notificacoes" class="hidden">
+        <h4>Notificações</h4>
+        <button onclick="limparNotificacoes()" style="background: none; border: none; color: var(--primary); cursor: pointer; font-size: 0.7rem;">Limpar tudo</button>
+        <div id="lista-notificacoes">
+            <p style="padding: 10px; font-size: 0.8rem;">Nenhuma novidade por agora.</p>
+        </div>
+    </div>
+</div>
+</nav>
+
+
+  
+</header>
+
+<div class="news-ticker-container">
+    <div class="ticker-label">ÚLTIMAS DO BLOG:</div>
+    <div class="ticker-wrap">
+        <div id="news-ticker" class="ticker">
+            <span>Carregando os últimos posts...</span>
+        </div>
+    </div>
+</div>
+
+<main id="app">
+   
+<section id="modulos-container">
+
+        <div class="history-container">
+            <h3>🎬 Continuar a Assistir</h3>
+            <div id="history-carousel" class="carousel">
+                <p class="empty-msg">Ainda não assistiu a nenhuma aula.</p>
+            </div>
+        </div>
+
+    <div class="header-content">
+        <h1 class="section-title">AULAS</h1>
+        <div class="search-box">
+            <input type="text" id="search-input" placeholder="🔍 Buscar aula ou assunto..." onkeyup="filtrarConteudo()">
+        </div>
+       
+    </div>
+
+     <div id="search-results" class="hidden">
+        <h2 class="section-title">Resultados da Busca</h2>
+        <ul id="lista-resultados-busca" class="playlist-side" style="margin: 20px 5%;"></ul>
+    </div>
+    <div id="grid-modulos" class="grid"></div>
+    
+
+
+    
+   
+</section>
+
+    
+
+    <section id="aulas-container" class="hidden">
+        <div class="container-header">
+            <button onclick="backToModules()" class="btn-back">← Voltar</button>
+            <div class="progress-wrapper">
+                <span id="progress-text">0% concluído</span>
+                <div class="progress-bar-bg">
+                    <div id="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="player-layout">
+            <div class="video-side">
+                <div id="video-player">
+                    <div class="placeholder-player">Selecione uma aula ao lado para começar</div>
+                </div>
+                <h2 id="view-titulo">Título da Aula</h2>
+                <div id="view-material"></div>
+                <p id="view-desc">Descrição da aula...</p>
+
+            </div>
+
+                
+
+            <div class="playlist-side">
+                <h3>Conteúdo do Módulo</h3>
+                <ul id="lista-aulas"></ul>
+     </div>
+            
+     <div class="comments-section">
+                <h3>Comentários</h3>
+                 <div id="comments-display"> </div>
+         <div class="comment-input-group">
+        <textarea id="new-comment-text" placeholder="Escreva sua dúvida ou comentário..."></textarea>
+        <button onclick="postarComentario()">Publicar Comentário</button>
+         </div>
+       
+      </div>
+        </div>
+
+        
+    </section>
+</main>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+<script>
+    // Executa assim que a página carrega
+    window.onload = async () => {
+    // 1. Bloqueio de Segurança (Deve ser o primeiro e esperado)
+    await checkUser(); 
+
+    // 2. Carregamento de dados (Só executa se o checkUser permitir a permanência na página)
+    renderHistorico();
+    carregarDadosPerfil();
+    verificarConclusaoCurso();
+    carregarNotificacoes();
+};
+</script>
+
+</body>
+</html>
